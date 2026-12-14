@@ -4,9 +4,7 @@ import {createTimer} from './timer';
 
 const timer = createTimer();
 timer.tick((time) =>
-    Array.from(scheduledAnimations.values()).forEach((animation) =>
-        animationTick(animation, time),
-    ),
+    scheduledAnimations.forEach((animation) => animationTick(animation, time)),
 );
 
 function animationTick(animation: Animation, time: number) {
