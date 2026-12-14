@@ -201,4 +201,29 @@ describe('string', () => {
             '&lt;script src=&#039;..&#039; onload=&quot;&amp;&quot;&gt;&lt;/script&gt;',
         );
     });
+
+    test('unsafe attribute names are dropped', () => {
+        expect(
+            stringify(m('div', {'><img src=x onerror=alert(1)>': true})),
+        ).toBe('<div></div>');
+
+        expect(
+            stringify(m('div', {'x onmouseover=alert(1) ': 'y'})),
+        ).toBe('<div></div>');
+
+        expect(stringify(m('div', {'a"=b': 'c'}))).toBe('<div></div>');
+
+        expect(
+            stringify(
+                m('div', {
+                    'data-id': '1',
+                    'aria-label': 'ok',
+                    'xlink:href': '#x',
+                    class: 'a',
+                }),
+            ),
+        ).toBe(
+            '<div data-id="1" aria-label="ok" xlink:href="#x" class="a"></div>',
+        );
+    });
 });

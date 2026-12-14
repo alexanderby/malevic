@@ -10,7 +10,7 @@ import {
     pluginsStringifyAttribute,
     PLUGINS_STRINGIFY_ATTRIBUTE,
 } from './attr';
-import {escapeHTML} from './escape';
+import {escapeHTML, isValidAttrName} from './escape';
 import {
     shouldSkipAttribute,
     pluginsSkipAttribute,
@@ -72,6 +72,7 @@ class VElement extends VNode {
         this.attrs = new Map();
         Object.entries(spec.props)
             .filter(([attr, value]) => !shouldSkipAttribute(attr, value))
+            .filter(([attr]) => isValidAttrName(attr))
             .forEach(([attr, value]) =>
                 this.attrs.set(attr, stringifyAttribute(attr, value)),
             );
