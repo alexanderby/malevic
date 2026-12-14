@@ -11,37 +11,38 @@ export interface PluginsStore<P, R = any> {
 
 export function createPluginsStore<P, R = any>(): PluginsStore<P, R> {
     const plugins: Plugin<P, R>[] = [];
+    const counts = new Map<Plugin<P, R>, number>();
     return {
         add(plugin) {
-            plugins.push(plugin);
+            const count = counts.get(plugin) ?? 0;
+            counts.set(plugin, count + 1);
+            if (count === 0) {
+                plugins.push(plugin);
+            }
             return this;
         },
         apply(props) {
-            let result: R;
-            let plugin: Plugin<P, R>;
-            const usedPlugins = new Set<Plugin<P, R>>();
             for (let i = plugins.length - 1; i >= 0; i--) {
-                plugin = plugins[i];
-
-                if (usedPlugins.has(plugin)) {
-                    continue;
-                }
-
-                result = plugin(props);
+                const result = plugins[i](props);
                 if (result != null) {
                     return result;
                 }
-
-                usedPlugins.add(plugin);
             }
             return null;
         },
         delete(plugin) {
-            for (let i = plugins.length - 1; i >= 0; i--) {
-                if (plugins[i] === plugin) {
-                    plugins.splice(i, 1);
-                    break;
+            const count = counts.get(plugin);
+            if (count == null) {
+                return this;
+            }
+            if (count === 0) {
+                counts.delete(plugin);
+                const index = plugins.indexOf(plugin);
+                if (index >= 0) {
+                    plugins.splice(index, 1);
                 }
+            } else {
+                counts.set(plugin, count - 1);
             }
             return this;
         },
