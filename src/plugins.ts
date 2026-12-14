@@ -32,17 +32,12 @@ export function createPluginsStore<P, R = any>(): PluginsStore<P, R> {
         },
         delete(plugin) {
             const count = counts.get(plugin);
-            if (count == null) {
-                return this;
-            }
             if (count > 1) {
                 counts.set(plugin, count - 1);
             } else {
                 counts.delete(plugin);
                 const index = plugins.indexOf(plugin);
-                if (index >= 0) {
-                    plugins.splice(index, 1);
-                }
+                plugins.splice(index, 1);
             }
             return this;
         },
