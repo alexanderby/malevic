@@ -1815,6 +1815,52 @@ describe('DOM', () => {
         );
     });
 
+    test('removing a nested subtree', () => {
+        const removed: string[] = [];
+        render(
+            target,
+            m(
+                'section',
+                {id: 's', onremove: () => removed.push('section')},
+                m(
+                    'div',
+                    {id: 'd', onremove: () => removed.push('div')},
+                    m('span', {id: 'x', onremove: () => removed.push('span')}),
+                ),
+            ),
+        );
+        expect(target.querySelector('#x')).not.toBeNull();
+
+        render(target, m('p', null, 'replaced'));
+
+        expect(target.querySelector('#s')).toBeNull();
+        expect(target.querySelector('#d')).toBeNull();
+        expect(target.querySelector('#x')).toBeNull();
+        expect(target.innerHTML).toBe('<p>replaced</p>');
+        // onremove must fire for every node in the removed subtree, even
+        // though their DOM removal is skipped once an ancestor is detached.
+        expect(removed.sort()).toEqual(['div', 'section', 'span']);
+
+        cleanup();
+    });
+
+    test('removing nodes from a detached root', () => {
+        const detached = document.createElement('div'); // not in document
+        render(detached, [m('span', {id: 'a'}), m('span', {id: 'b'})]);
+        expect(detached.querySelectorAll('span').length).toBe(2);
+
+        render(detached, [m('span', {id: 'a'})]);
+        expect(detached.querySelectorAll('span').length).toBe(1);
+        expect(detached.querySelector('#b')).toBeNull();
+
+        render(detached, m('div', {id: 'wrap'}, m('span', {id: 'inner'})));
+        render(detached, m('p', null, 'x'));
+        expect(detached.querySelector('#wrap')).toBeNull();
+        expect(detached.querySelector('#inner')).toBeNull();
+
+        teardown(detached);
+    });
+
     test('VanillaJS component', () => {
         const {label} = tags;
         const button = tag('button');

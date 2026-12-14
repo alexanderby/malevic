@@ -563,8 +563,9 @@ class DOMVNode extends VNodeBase {
     }
 
     detach(context: VNodeContext) {
-        // TODO: Do not remove every node in subtree.
-        context.parent.removeChild(this.node);
+        if (context.parent.parentNode != null) {
+            context.parent.removeChild(this.node);
+        }
     }
 
     update(prev: DOMVNode, context: VNodeContext) {
