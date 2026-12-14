@@ -1,6 +1,6 @@
 {
   "name": "malevic",
-  "version": "0.20.3",
+  "version": "0.20.4",
   "description": "Malevič.js - minimalistic reactive UI library",
   "keywords": [
     "ui",
@@ -12,7 +12,7 @@
     "react",
     "d3"
   ],
-  "author": "Alexander Shutau <shutovby@gmail.com> (http://shutov.by/)",
+  "author": "Alexander Shutau <shutovby@gmail.com> (https://typeof.dev/)",
   "license": "MIT",
   "scripts": {
     "build": "node tasks/build.mjs --release",
