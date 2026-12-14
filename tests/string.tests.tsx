@@ -207,9 +207,9 @@ describe('string', () => {
             stringify(m('div', {'><img src=x onerror=alert(1)>': true})),
         ).toBe('<div></div>');
 
-        expect(
-            stringify(m('div', {'x onmouseover=alert(1) ': 'y'})),
-        ).toBe('<div></div>');
+        expect(stringify(m('div', {'x onmouseover=alert(1) ': 'y'}))).toBe(
+            '<div></div>',
+        );
 
         expect(stringify(m('div', {'a"=b': 'c'}))).toBe('<div></div>');
 
