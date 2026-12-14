@@ -35,14 +35,14 @@ export function createPluginsStore<P, R = any>(): PluginsStore<P, R> {
             if (count == null) {
                 return this;
             }
-            if (count === 0) {
+            if (count > 1) {
+                counts.set(plugin, count - 1);
+            } else {
                 counts.delete(plugin);
                 const index = plugins.indexOf(plugin);
                 if (index >= 0) {
                     plugins.splice(index, 1);
                 }
-            } else {
-                counts.set(plugin, count - 1);
             }
             return this;
         },
